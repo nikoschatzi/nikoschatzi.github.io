@@ -1761,11 +1761,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </section>
 
-
-   <!-- ONE PASTE: put this whole file right after your Interests section. CSS and JS are included. -->
+<!-- ONE PASTE: put this whole file right after your Interests section. CSS and JS are included. -->
 
 <!-- ========== PHOTOS SECTION: paste right AFTER your Interests section ========== -->
-<section id="photos" class="gallery-section">
+<section id="photos" class="gallery-section section scrollspy">
   <h2 class="gallery-title">Photos</h2>
 
   <div class="gallery-grid">
@@ -1810,6 +1809,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- ========== 2) CSS: paste into your stylesheet (or inside <style>) ========== -->
 <style>
+html { scroll-behavior: smooth; }
 /* Uses your site's colours if you have these variables; otherwise falls back to dark tech tones.
    Tip: replace the fallback values with your site's actual accent/background colours. */
 .gallery-section {
@@ -1817,9 +1817,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   --g-text: var(--text, #1c2430);
   --g-muted: var(--muted, #5b6675);
   --g-accent: var(--accent, #2b6cb0);
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 4rem 1.25rem;
+  max-width: none;   /* no centering: lines up with the other sections */
+  margin: 0;
+  padding: 4rem 0;
 }
 .gallery-title {
   display: inline-block;
