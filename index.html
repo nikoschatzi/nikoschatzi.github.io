@@ -1762,12 +1762,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </section>
 
 
-    <!-- ONE PASTE: put this whole file right after your Interests section. CSS and JS are included. -->
+   <!-- ONE PASTE: put this whole file right after your Interests section. CSS and JS are included. -->
 
 <!-- ========== PHOTOS SECTION: paste right AFTER your Interests section ========== -->
 <section id="photos" class="gallery-section">
   <h2 class="gallery-title">Photos</h2>
-  <p class="gallery-sub">From the accelerator tunnel to conference floors.</p>
 
   <div class="gallery-grid">
     <button class="g-item" data-caption="SPS, CERN">
@@ -1780,19 +1779,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="g-cap">CHARM facility</span>
     </button>
 
-    <button class="g-item g-wide" data-caption="DIAS Hack-a-Truck, Rotterdam">
-      <img src="assets/img/me%20at%20dias%20hack%20a%20truck.jpeg" alt="Nikolaos at DIAS Hack-a-Truck" loading="lazy">
-      <span class="g-cap">Hack-a-Truck, Rotterdam</span>
-    </button>
-
-    <button class="g-item g-wide" data-caption="Presenting at CEC-ICMC 2025, Reno">
+    <button class="g-item" data-caption="Presenting at CEC-ICMC 2025, Reno">
       <img src="assets/img/presenting%20at%20Reno.jpeg" alt="Nikolaos presenting in Reno" loading="lazy">
       <span class="g-cap">Presenting in Reno</span>
     </button>
 
-    <button class="g-item g-wide" data-caption="Aristotle Space &amp; Aeronautics Team">
+    <button class="g-item" data-caption="Aristotle Space &amp; Aeronautics Team">
       <img src="assets/img/me%20at%20asat.jpeg" alt="Nikolaos with the ASAT team" loading="lazy">
       <span class="g-cap">ASAT</span>
+    </button>
+
+    <button class="g-item g-wide" data-caption="DIAS Hack-a-Truck, Rotterdam">
+      <img src="assets/img/me%20at%20dias%20hack%20a%20truck.jpeg" alt="Nikolaos at DIAS Hack-a-Truck" loading="lazy">
+      <span class="g-cap">Hack-a-Truck, Rotterdam</span>
     </button>
   </div>
 </section>
@@ -1822,13 +1821,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   margin: 0 auto;
   padding: 4rem 1.25rem;
 }
-.gallery-title { color: var(--g-text); margin: 0 0 .35rem; }
+.gallery-title {
+  display: inline-block;
+  margin: 0 0 1.5rem;
+  padding: .2rem 2.2rem;
+  font-weight: 300;
+  font-size: 3rem;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: #1f5075;
+  background: #e4e9ed;
+  border-radius: 4px;
+}
 .gallery-sub   { color: var(--g-muted); margin: 0 0 2rem; }
 
 /* Mosaic: wide photos span 2 columns so the grid feels like a contact sheet, not a template */
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   grid-auto-rows: 200px;
   gap: 12px;
 }
