@@ -147,6 +147,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             class="mdi-image-palette small"></i><span>Interests</span></a>
       </li>
 
+            <li class="bold">
+        <a aria-label="Navigate to the Photos section" href="#photos" class="waves-effect waves-dark teal-text"><i
+            class="mdi-image-photo small"></i><span>Photos</span></a>
+      </li>
+
       <li class="bold">
         <!-- 
         1. mdi-communication-contacts
@@ -1684,43 +1689,95 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </section>
 
-<!-- =====================================================
-  PHOTO GALLERY SECTION  (drop-in, no libraries needed)
-  Place it between Publications/Skills and Interests.
-  It has 3 parts: 1) HTML  2) CSS  3) JS
-  Photos go in assets/img/ (rename to match yours).
-====================================================== -->
+    <!-- 9th Section: Interests -->
+    <section id="interests" class="section scrollspy">
+      <h3 class="page-title white-text teal">Interests</h3>
+      <div class="container">
+        <div class="row">
 
-<!-- ========== 1) HTML: paste where you want the section ========== -->
+          <div class="col s12 m6 l4">
+            <div class="card medium">
+              <div class="card-image waves-effect waves-block waves-light">
+                <img alt="music streaming app" src="/assets/img/football.png" style="height: 100%; width: 100%" class="activator" />
+              </div>
+              <div class="card-content">
+                <span class="card-title activator teal-text hoverline">Football<i
+                    class="mdi-navigation-more-vert right"></i></span>
+                <p>
+                  Played semi-professionally for 5 years in Greek 3rd league.
+                </p>
+              </div>
+              <div class="card-reveal">
+                <!-- TODO: change this -- only close button -->
+                <!-- <span class="card-title brown-text">Accomplishments<i class="mdi-navigation-close right"></i></span> -->
+                <span class="card-title grey-text"><small>Accomplishments</small><i
+                    class="mdi-navigation-close right"></i></span>
+                <ul>
+                  <li>75 apps and 4800 minutes played in Greek 3rd league.</li>
+                  <li>Academy player of Greek league 1 team - Aris FC - for 7 years.</li>
+                  <li>Currently playing in amateur level.</li>
+
+                </ul>
+                <div class="card-action">
+                  <a aria-label="Visit " href="https://www.youtube.com/@nikolaoschatzipapas8198" target="_blank" data-position="top"
+                    data-tooltip="Career highlights on my Youtube channel."
+                    class="btn-floating btn-large waves-effect waves-light blue-grey tooltipped"><i
+                      class="fa fa-external-link"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col s12 m6 l4">
+            <div class="card medium">
+              <div class="card-image waves-effect waves-block waves-light">
+                <img alt="music streaming app" src="/assets/img/plants.png" style="height: 100%; width: 100%" class="activator" />
+              </div>
+              <div class="card-content">
+                <span class="card-title activator teal-text hoverline">Plants<i
+                    class="mdi-navigation-more-vert right"></i></span>
+                <p>
+                  Cactus lover.
+                </p>
+              </div>
+              <div class="card-reveal">
+                <!-- TODO: change this -- only close button -->
+                <!-- <span class="card-title brown-text">Accomplishments<i class="mdi-navigation-close right"></i></span> -->
+                <span class="card-title grey-text"><small>Accomplishments</small><i
+                    class="mdi-navigation-close right"></i></span>
+                <ul>
+                  <li>Own and care for a diverse collection of plants.</li>
+                  <li>Indoor and outdoor cacti setup.</li>
+
+                </ul>
+
+              </div>
+            </div>
+          </div>
+
+         
+          <!-- ************* -->
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ONE PASTE: put this whole file right after your Interests section. CSS and JS are included. -->
+
+<!-- ========== PHOTOS SECTION: paste right AFTER your Interests section ========== -->
 <section id="photos" class="gallery-section">
-  <h2 class="gallery-title">A bit more about me</h2>
+  <h2 class="gallery-title">Photos</h2>
   <p class="gallery-sub">From the accelerator tunnel to conference floors.</p>
 
   <div class="gallery-grid">
-    <!-- Each <button> is one photo. Change src, alt and data-caption. -->
-    <button class="g-item g-wide" data-caption="Presenting at CERN">
-      <img src="assets/img/presenting%20at%20cern%202.jpeg" alt="Nikolaos presenting at CERN" loading="lazy">
-      <span class="g-cap">Presenting at CERN</span>
+    <button class="g-item" data-caption="SPS, CERN">
+      <img src="assets/img/sps.jpeg" alt="Nikolaos in the SPS tunnel at CERN" loading="lazy">
+      <span class="g-cap">SPS, CERN</span>
     </button>
 
     <button class="g-item" data-caption="CHARM radiation facility, CERN">
-      <img src="assets/img/me%20at%20charm.jpeg" alt="Nikolaos at the CHARM facility" loading="lazy">
+      <img src="assets/img/me%20at%20charm.jpg" alt="Nikolaos at the CHARM facility" loading="lazy">
       <span class="g-cap">CHARM facility</span>
-    </button>
-
-    <button class="g-item" data-caption="SPS, CERN">
-      <img src="assets/img/sps.jpeg" alt="Nikolaos in the SPS tunnel at CERN" loading="lazy">
-      <span class="g-cap">SPS tunnel</span>
-    </button>
-
-    <button class="g-item" data-caption="Poster presentation, CEC-ICMC 2025, Reno">
-      <img src="assets/img/presenting%20at%20Reno.jpeg" alt="Nikolaos presenting a poster in Reno" loading="lazy">
-      <span class="g-cap">Reno, CEC-ICMC 2025</span>
-    </button>
-
-    <button class="g-item" data-caption="Poster presentation at CERN">
-      <img src="assets/img/presenting%20poster%20at%20cern.jpeg" alt="Nikolaos presenting a poster at CERN" loading="lazy">
-      <span class="g-cap">Poster at CERN</span>
     </button>
 
     <button class="g-item g-wide" data-caption="DIAS Hack-a-Truck, Rotterdam">
@@ -1728,7 +1785,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="g-cap">Hack-a-Truck, Rotterdam</span>
     </button>
 
-    <button class="g-item" data-caption="Aristotle Space &amp; Aeronautics Team">
+    <button class="g-item g-wide" data-caption="Presenting at CEC-ICMC 2025, Reno">
+      <img src="assets/img/presenting%20at%20Reno.jpeg" alt="Nikolaos presenting in Reno" loading="lazy">
+      <span class="g-cap">Presenting in Reno</span>
+    </button>
+
+    <button class="g-item g-wide" data-caption="Aristotle Space &amp; Aeronautics Team">
       <img src="assets/img/me%20at%20asat.jpeg" alt="Nikolaos with the ASAT team" loading="lazy">
       <span class="g-cap">ASAT</span>
     </button>
@@ -1783,6 +1845,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 .g-item img {
   width: 100%; height: 100%;
   object-fit: cover;
+  object-position: center 25%;  /* keeps faces in frame */
   display: block;
   transition: transform .35s ease, filter .35s ease;
 }
@@ -1892,79 +1955,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   });
 })();
 </script>
-    
-
-    <!-- 9th Section: Interests -->
-    <section id="interests" class="section scrollspy">
-      <h3 class="page-title white-text teal">Interests</h3>
-      <div class="container">
-        <div class="row">
-
-          <div class="col s12 m6 l4">
-            <div class="card medium">
-              <div class="card-image waves-effect waves-block waves-light">
-                <img alt="music streaming app" src="/assets/img/football.png" style="height: 100%; width: 100%" class="activator" />
-              </div>
-              <div class="card-content">
-                <span class="card-title activator teal-text hoverline">Football<i
-                    class="mdi-navigation-more-vert right"></i></span>
-                <p>
-                  Played semi-professionally for 5 years in Greek 3rd league.
-                </p>
-              </div>
-              <div class="card-reveal">
-                <!-- TODO: change this -- only close button -->
-                <!-- <span class="card-title brown-text">Accomplishments<i class="mdi-navigation-close right"></i></span> -->
-                <span class="card-title grey-text"><small>Accomplishments</small><i
-                    class="mdi-navigation-close right"></i></span>
-                <ul>
-                  <li>75 apps and 4800 minutes played in Greek 3rd league.</li>
-                  <li>Academy player of Greek league 1 team - Aris FC - for 7 years.</li>
-                  <li>Currently playing in amateur level.</li>
-
-                </ul>
-                <div class="card-action">
-                  <a aria-label="Visit " href="https://www.youtube.com/@nikolaoschatzipapas8198" target="_blank" data-position="top"
-                    data-tooltip="Career highlights on my Youtube channel."
-                    class="btn-floating btn-large waves-effect waves-light blue-grey tooltipped"><i
-                      class="fa fa-external-link"></i></a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col s12 m6 l4">
-            <div class="card medium">
-              <div class="card-image waves-effect waves-block waves-light">
-                <img alt="music streaming app" src="/assets/img/plants.png" style="height: 100%; width: 100%" class="activator" />
-              </div>
-              <div class="card-content">
-                <span class="card-title activator teal-text hoverline">Plants<i
-                    class="mdi-navigation-more-vert right"></i></span>
-                <p>
-                  Cactus lover.
-                </p>
-              </div>
-              <div class="card-reveal">
-                <!-- TODO: change this -- only close button -->
-                <!-- <span class="card-title brown-text">Accomplishments<i class="mdi-navigation-close right"></i></span> -->
-                <span class="card-title grey-text"><small>Accomplishments</small><i
-                    class="mdi-navigation-close right"></i></span>
-                <ul>
-                  <li>Own and care for a diverse collection of plants.</li>
-                  <li>Indoor and outdoor cacti setup.</li>
-
-                </ul>
-
-              </div>
-            </div>
-          </div>
-
-         
-          <!-- ************* -->
-        </div>
-      </div>
-    </section>
 
 
     <!-- <!-- 10th Section: Contact & Links -->
