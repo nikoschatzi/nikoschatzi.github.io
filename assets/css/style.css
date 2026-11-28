@@ -719,24 +719,33 @@ h3.teal {
 
 
 /* Projects: bullets start higher, more space on the right, text stays above the buttons */
-#projects .card-reveal {
+/* Projects, Distinctions, Interests: bullets start higher, more space on the right, text stays above the buttons */
+#projects .card-reveal,
+#distinctions .card-reveal,
+#interests .card-reveal {
   padding: 14px 32px 90px 12px;
 }
-#projects .card-reveal .card-title {
+#projects .card-reveal .card-title,
+#distinctions .card-reveal .card-title,
+#interests .card-reveal .card-title {
   display: block;
   height: 0;
   margin: 0;
   padding: 0;
   line-height: 0;
 }
-#projects .card-reveal .card-title i.right {
+#projects .card-reveal .card-title i.right,
+#distinctions .card-reveal .card-title i.right,
+#interests .card-reveal .card-title i.right {
   position: absolute;
   top: 14px;
   right: 14px;
   bottom: auto;
   cursor: pointer;
 }
-#projects .card-reveal ul li {
+#projects .card-reveal ul li,
+#distinctions .card-reveal ul li,
+#interests .card-reveal ul li {
   font-size: 16px;
   line-height: 160%;
   margin-left: 20px;
