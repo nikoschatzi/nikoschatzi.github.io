@@ -1916,6 +1916,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 @media (prefers-reduced-motion: reduce) {
   .g-item img, .g-cap, .lb-figure img { transition: none; animation: none; }
 }
+  /* Sidebar hover: no line, visible background, same for every item */
+ul.table-of-contents li:not(.logo) a:hover,
+ul#slide-out li a:hover {
+  border-left: 0 !important;
+  background-color: #f0f0ee !important;
+}
 </style>
 
 
