@@ -1688,7 +1688,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   PHOTO GALLERY SECTION  (drop-in, no libraries needed)
   Place it between Publications/Skills and Interests.
   It has 3 parts: 1) HTML  2) CSS  3) JS
-  Photos go in an /images/ folder (rename to match yours).
+  Photos go in assets/img/ (rename to match yours).
 ====================================================== -->
 
 <!-- ========== 1) HTML: paste where you want the section ========== -->
@@ -1699,37 +1699,37 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="gallery-grid">
     <!-- Each <button> is one photo. Change src, alt and data-caption. -->
     <button class="g-item g-wide" data-caption="Presenting at CERN">
-      <img src="images/presenting-cern-2.jpg" alt="Nikolaos presenting at CERN" loading="lazy">
+      <img src="assets/img/presenting%20at%20cern%202.jpeg" alt="Nikolaos presenting at CERN" loading="lazy">
       <span class="g-cap">Presenting at CERN</span>
     </button>
 
     <button class="g-item" data-caption="CHARM radiation facility, CERN">
-      <img src="images/me-at-charm.jpg" alt="Nikolaos at the CHARM facility" loading="lazy">
+      <img src="assets/img/me%20at%20charm.jpeg" alt="Nikolaos at the CHARM facility" loading="lazy">
       <span class="g-cap">CHARM facility</span>
     </button>
 
     <button class="g-item" data-caption="SPS, CERN">
-      <img src="images/sps.jpg" alt="Nikolaos in the SPS tunnel at CERN" loading="lazy">
+      <img src="assets/img/sps.jpeg" alt="Nikolaos in the SPS tunnel at CERN" loading="lazy">
       <span class="g-cap">SPS tunnel</span>
     </button>
 
     <button class="g-item" data-caption="Poster presentation, CEC-ICMC 2025, Reno">
-      <img src="images/presenting-reno.jpg" alt="Nikolaos presenting a poster in Reno" loading="lazy">
+      <img src="assets/img/presenting%20at%20Reno.jpeg" alt="Nikolaos presenting a poster in Reno" loading="lazy">
       <span class="g-cap">Reno, CEC-ICMC 2025</span>
     </button>
 
     <button class="g-item" data-caption="Poster presentation at CERN">
-      <img src="images/presenting-poster-cern.jpg" alt="Nikolaos presenting a poster at CERN" loading="lazy">
+      <img src="assets/img/presenting%20poster%20at%20cern.jpeg" alt="Nikolaos presenting a poster at CERN" loading="lazy">
       <span class="g-cap">Poster at CERN</span>
     </button>
 
     <button class="g-item g-wide" data-caption="DIAS Hack-a-Truck, Rotterdam">
-      <img src="images/me-at-dias-hack-a-truck.jpg" alt="Nikolaos at DIAS Hack-a-Truck" loading="lazy">
+      <img src="assets/img/me%20at%20dias%20hack%20a%20truck.jpeg" alt="Nikolaos at DIAS Hack-a-Truck" loading="lazy">
       <span class="g-cap">Hack-a-Truck, Rotterdam</span>
     </button>
 
     <button class="g-item" data-caption="Aristotle Space &amp; Aeronautics Team">
-      <img src="images/me-at-asat.jpg" alt="Nikolaos with the ASAT team" loading="lazy">
+      <img src="assets/img/me%20at%20asat.jpeg" alt="Nikolaos with the ASAT team" loading="lazy">
       <span class="g-cap">ASAT</span>
     </button>
   </div>
@@ -1752,10 +1752,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 /* Uses your site's colours if you have these variables; otherwise falls back to dark tech tones.
    Tip: replace the fallback values with your site's actual accent/background colours. */
 .gallery-section {
-  --g-bg: var(--card-bg, #14181f);
-  --g-text: var(--text, #e8ecf2);
-  --g-muted: var(--muted, #8b95a5);
-  --g-accent: var(--accent, #4fd1c5);
+  --g-bg: var(--card-bg, #e9ecef);
+  --g-text: var(--text, #1c2430);
+  --g-muted: var(--muted, #5b6675);
+  --g-accent: var(--accent, #2b6cb0);
   max-width: 1100px;
   margin: 0 auto;
   padding: 4rem 1.25rem;
@@ -1773,7 +1773,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 .g-item {
   position: relative;
   padding: 0;
-  border: 1px solid rgba(255,255,255,.08);
+  border: 1px solid rgba(0,0,0,.1);
   border-radius: 10px;
   overflow: hidden;
   background: var(--g-bg);
