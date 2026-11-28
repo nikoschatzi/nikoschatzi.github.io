@@ -1684,6 +1684,216 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </section>
 
+<!-- =====================================================
+  PHOTO GALLERY SECTION  (drop-in, no libraries needed)
+  Place it between Publications/Skills and Interests.
+  It has 3 parts: 1) HTML  2) CSS  3) JS
+  Photos go in an /images/ folder (rename to match yours).
+====================================================== -->
+
+<!-- ========== 1) HTML: paste where you want the section ========== -->
+<section id="photos" class="gallery-section">
+  <h2 class="gallery-title">A bit more about me</h2>
+  <p class="gallery-sub">From the accelerator tunnel to conference floors.</p>
+
+  <div class="gallery-grid">
+    <!-- Each <button> is one photo. Change src, alt and data-caption. -->
+    <button class="g-item g-wide" data-caption="Presenting at CERN">
+      <img src="images/presenting-cern-2.jpg" alt="Nikolaos presenting at CERN" loading="lazy">
+      <span class="g-cap">Presenting at CERN</span>
+    </button>
+
+    <button class="g-item" data-caption="CHARM radiation facility, CERN">
+      <img src="images/me-at-charm.jpg" alt="Nikolaos at the CHARM facility" loading="lazy">
+      <span class="g-cap">CHARM facility</span>
+    </button>
+
+    <button class="g-item" data-caption="SPS, CERN">
+      <img src="images/sps.jpg" alt="Nikolaos in the SPS tunnel at CERN" loading="lazy">
+      <span class="g-cap">SPS tunnel</span>
+    </button>
+
+    <button class="g-item" data-caption="Poster presentation, CEC-ICMC 2025, Reno">
+      <img src="images/presenting-reno.jpg" alt="Nikolaos presenting a poster in Reno" loading="lazy">
+      <span class="g-cap">Reno, CEC-ICMC 2025</span>
+    </button>
+
+    <button class="g-item" data-caption="Poster presentation at CERN">
+      <img src="images/presenting-poster-cern.jpg" alt="Nikolaos presenting a poster at CERN" loading="lazy">
+      <span class="g-cap">Poster at CERN</span>
+    </button>
+
+    <button class="g-item g-wide" data-caption="DIAS Hack-a-Truck, Rotterdam">
+      <img src="images/me-at-dias-hack-a-truck.jpg" alt="Nikolaos at DIAS Hack-a-Truck" loading="lazy">
+      <span class="g-cap">Hack-a-Truck, Rotterdam</span>
+    </button>
+
+    <button class="g-item" data-caption="Aristotle Space &amp; Aeronautics Team">
+      <img src="images/me-at-asat.jpg" alt="Nikolaos with the ASAT team" loading="lazy">
+      <span class="g-cap">ASAT</span>
+    </button>
+  </div>
+</section>
+
+<!-- Lightbox (paste once, anywhere before </body>) -->
+<div class="lightbox" id="lightbox" hidden aria-modal="true" role="dialog" aria-label="Photo viewer">
+  <button class="lb-btn lb-close" aria-label="Close">&times;</button>
+  <button class="lb-btn lb-prev" aria-label="Previous photo">&#8249;</button>
+  <figure class="lb-figure">
+    <img id="lb-img" src="" alt="">
+    <figcaption id="lb-cap"></figcaption>
+  </figure>
+  <button class="lb-btn lb-next" aria-label="Next photo">&#8250;</button>
+</div>
+
+
+<!-- ========== 2) CSS: paste into your stylesheet (or inside <style>) ========== -->
+<style>
+/* Uses your site's colours if you have these variables; otherwise falls back to dark tech tones.
+   Tip: replace the fallback values with your site's actual accent/background colours. */
+.gallery-section {
+  --g-bg: var(--card-bg, #14181f);
+  --g-text: var(--text, #e8ecf2);
+  --g-muted: var(--muted, #8b95a5);
+  --g-accent: var(--accent, #4fd1c5);
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem 1.25rem;
+}
+.gallery-title { color: var(--g-text); margin: 0 0 .35rem; }
+.gallery-sub   { color: var(--g-muted); margin: 0 0 2rem; }
+
+/* Mosaic: wide photos span 2 columns so the grid feels like a contact sheet, not a template */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 200px;
+  gap: 12px;
+}
+.g-item {
+  position: relative;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--g-bg);
+  cursor: pointer;
+}
+.g-wide { grid-column: span 2; }
+.g-item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .35s ease, filter .35s ease;
+}
+.g-item:hover img, .g-item:focus-visible img { transform: scale(1.05); }
+.g-item:focus-visible { outline: 2px solid var(--g-accent); outline-offset: 2px; }
+
+/* Caption slides up on hover (always visible on touch screens) */
+.g-cap {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 1.6rem .8rem .6rem;
+  font-size: .85rem; text-align: left;
+  color: #fff;
+  background: linear-gradient(transparent, rgba(0,0,0,.75));
+  transform: translateY(100%);
+  transition: transform .3s ease;
+}
+.g-item:hover .g-cap, .g-item:focus-visible .g-cap { transform: translateY(0); }
+@media (hover: none) { .g-cap { transform: none; } }
+
+@media (max-width: 800px) {
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; }
+}
+@media (max-width: 480px) {
+  .gallery-grid { grid-auto-rows: 130px; gap: 8px; }
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed; inset: 0; z-index: 9999;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(5,8,12,.92);
+}
+.lightbox[hidden] { display: none; }
+.lb-figure { margin: 0; max-width: 88vw; text-align: center; }
+.lb-figure img {
+  max-width: 100%; max-height: 78vh;
+  border-radius: 8px;
+  animation: lbIn .25s ease;
+}
+.lb-figure figcaption { color: #e8ecf2; margin-top: .9rem; font-size: 1rem; }
+.lb-btn {
+  position: absolute;
+  background: rgba(255,255,255,.08);
+  color: #fff; border: 0; border-radius: 50%;
+  width: 44px; height: 44px; font-size: 1.8rem; line-height: 1;
+  cursor: pointer; transition: background .2s;
+}
+.lb-btn:hover, .lb-btn:focus-visible { background: rgba(255,255,255,.22); }
+.lb-close { top: 18px; right: 18px; }
+.lb-prev  { left: 18px;  top: 50%; transform: translateY(-50%); }
+.lb-next  { right: 18px; top: 50%; transform: translateY(-50%); }
+@keyframes lbIn { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .g-item img, .g-cap, .lb-figure img { transition: none; animation: none; }
+}
+</style>
+
+
+<!-- ========== 3) JS: paste before </body> ========== -->
+<script>
+(function () {
+  const items = Array.from(document.querySelectorAll('.g-item'));
+  const box   = document.getElementById('lightbox');
+  const img   = document.getElementById('lb-img');
+  const cap   = document.getElementById('lb-cap');
+  let current = 0, lastFocus = null;
+
+  function show(i) {
+    current = (i + items.length) % items.length;      // wraps around
+    const el = items[current].querySelector('img');
+    img.src = el.src;
+    img.alt = el.alt;
+    cap.textContent = items[current].dataset.caption || '';
+  }
+  function open(i) {
+    lastFocus = document.activeElement;
+    show(i);
+    box.hidden = false;
+    document.body.style.overflow = 'hidden';
+    box.querySelector('.lb-close').focus();
+  }
+  function close() {
+    box.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  }
+
+  items.forEach((it, i) => it.addEventListener('click', () => open(i)));
+  box.querySelector('.lb-close').addEventListener('click', close);
+  box.querySelector('.lb-prev').addEventListener('click', () => show(current - 1));
+  box.querySelector('.lb-next').addEventListener('click', () => show(current + 1));
+  box.addEventListener('click', e => { if (e.target === box) close(); });  // click outside
+
+  document.addEventListener('keydown', e => {
+    if (box.hidden) return;
+    if (e.key === 'Escape')     close();
+    if (e.key === 'ArrowLeft')  show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  });
+
+  // Swipe on mobile
+  let startX = 0;
+  box.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+  });
+})();
+</script>
+    
+
     <!-- 9th Section: Interests -->
     <section id="interests" class="section scrollspy">
       <h3 class="page-title white-text teal">Interests</h3>
