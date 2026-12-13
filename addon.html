@@ -246,9 +246,7 @@
           Based on the root-cause analysis, I designed a new low-cost add-on PCB with two functions.
           <br> <br>
 
-          First, it synchronizes the startup sequence, ensuring the required voltage levels are
-          available with the correct timing before initialization data is exchanged between the FPGA
-          and MicroFIP module. <br> <br>
+          First, it generates a reset pulse to hold the FPGA in reset while ensuring that both supply voltages (3.3 V and 5 V) are available and have stabilized. This provides sufficient time for the MicroFIP module to become ready before the FPGA starts operating. Once the reset is released, the FPGA begins its initialization sequence and sends the required initialization data to the MicroFIP module. <br> <br>
 
           Second, it provides <b>remote reset functionality</b> for communication cards where remote
           reset was not previously available. An analog pulse-detection circuit monitors the expected
